@@ -40,6 +40,7 @@ const difficultyColors = {
     intermediate: 'bg-amber-500/20 text-amber-400',
     advanced: 'bg-red-500/20 text-red-400',
 };
+
 </script>
 
 <template>
