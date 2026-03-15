@@ -49,7 +49,7 @@
                     @if($course->price_per_session)
                     <div class="flex items-center">
                         <i class="fas fa-dollar-sign w-5 text-blue-500"></i>
-                        <span class="ml-2">${{ number_format($course->price_per_session, 2) }} {{ __('messages.trainer.per_session') }}</span>
+                        <span class="ml-2">{{ number_format($course->price_per_session, 2) }} IQD {{ __('messages.trainer.per_session') }}</span>
                     </div>
                     @endif
                 </div>

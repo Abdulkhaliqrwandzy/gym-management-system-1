@@ -72,7 +72,7 @@
                         </td>
                         <td class="px-6 py-4">
                             <p class="font-medium text-gray-900 dark:text-gray-100">{{ $membership->subscriptionPlan->name ?? 'N/A' }}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">${{ number_format($membership->subscriptionPlan->price ?? 0, 2) }}</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ number_format($membership->subscriptionPlan->price ?? 0, 2) }} IQD</p>
                         </td>
                         <td class="px-6 py-4">
                             <p class="text-gray-900 dark:text-gray-100">{{ $membership->start_date?->format('M d, Y') ?? 'N/A' }}</p>

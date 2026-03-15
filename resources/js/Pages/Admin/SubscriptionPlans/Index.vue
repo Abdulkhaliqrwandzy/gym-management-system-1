@@ -78,7 +78,7 @@ const deletePlan = (plan) => {
                             <p class="text-slate-400 text-sm mt-1">{{ plan.description }}</p>
 
                             <div class="mt-4">
-                                <span class="text-3xl font-bold text-white">${{ plan.price }}</span>
+                                <span class="text-3xl font-bold text-white">{{ plan.price }} IQD</span>
                                 <span class="text-slate-400">/{{ plan.duration_months }} month{{ plan.duration_months > 1 ? 's' : '' }}</span>
                             </div>
 

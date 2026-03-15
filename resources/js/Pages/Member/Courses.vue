@@ -202,7 +202,7 @@ const difficultyColors = {
                         </div>
                         <div class="flex justify-between p-2 bg-slate-700/50 rounded-lg" v-if="course.price_per_session">
                             <span class="text-slate-400">{{ coursesCopy.pricePerSession }}</span>
-                            <span class="text-emerald-400 font-medium">${{ course.price_per_session }}</span>
+                            <span class="text-emerald-400 font-medium">{{ course.price_per_session }} IQD</span>
                         </div>
                     </div>
 

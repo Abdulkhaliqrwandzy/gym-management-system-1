@@ -165,7 +165,7 @@ const submit = () => {
                                     <select id="subscription_plan_id" v-model="form.subscription_plan_id" class="mt-1 block w-full rounded-xl bg-slate-700 border-slate-600 text-white placeholder-slate-400 focus:border-indigo-500 focus:ring-indigo-500">
                                         <option value="">No Plan Selected</option>
                                         <option v-for="plan in subscriptionPlans" :key="plan.id" :value="plan.id">
-                                            {{ plan.name }} - ${{ plan.price }}
+                                            {{ plan.name }} - {{ plan.price }} IQD
                                         </option>
                                     </select>
                                     <InputError :message="form.errors.subscription_plan_id" class="mt-2" />

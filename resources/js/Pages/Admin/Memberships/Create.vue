@@ -44,10 +44,10 @@ const submit = () => {
     <AuthenticatedLayout>
         <template #header>
             <div class="flex items-center">
-                <Link :href="route('memberships.index')" class="text-slate-400 hover:text-white mr-4">
+                <Link :href="route('memberships.index')" class="mr-4 text-slate-400 hover:text-white">
                     ← Back
                 </Link>
-                <h2 class="font-semibold text-xl text-white leading-tight">
+                <h2 class="text-xl font-semibold leading-tight text-white">
                     Create New Membership
                 </h2>
             </div>
@@ -55,11 +55,11 @@ const submit = () => {
 
         <div class="py-12">
             <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-slate-800 overflow-hidden shadow-sm rounded-xl">
+                <div class="overflow-hidden shadow-sm bg-slate-800 rounded-xl">
                     <form @submit.prevent="submit" class="p-6 space-y-6">
                         <div>
                             <InputLabel for="user_id" value="Member" />
-                            <select id="user_id" v-model="form.user_id" class="mt-1 block w-full rounded-xl bg-slate-700 border-slate-600 text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                            <select id="user_id" v-model="form.user_id" class="block w-full mt-1 text-white shadow-sm rounded-xl bg-slate-700 border-slate-600 focus:border-indigo-500 focus:ring-indigo-500" required>
                                 <option value="">Select Member</option>
                                 <option v-for="user in users" :key="user.id" :value="user.id">
                                     {{ user.name }} ({{ user.email }})
@@ -70,22 +70,22 @@ const submit = () => {
 
                         <div>
                             <InputLabel for="subscription_plan_id" value="Subscription Plan" />
-                            <select id="subscription_plan_id" v-model="form.subscription_plan_id" class="mt-1 block w-full rounded-xl bg-slate-700 border-slate-600 text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                            <select id="subscription_plan_id" v-model="form.subscription_plan_id" class="block w-full mt-1 text-white shadow-sm rounded-xl bg-slate-700 border-slate-600 focus:border-indigo-500 focus:ring-indigo-500" required>
                                 <option value="">Select Plan</option>
                                 <option v-for="plan in plans" :key="plan.id" :value="plan.id">
-                                    {{ plan.name }} - ${{ plan.price }}/{{ plan.duration_months }} month(s)
+                                    {{ plan.name }} - {{ plan.price }} IQD/{{ plan.duration_months }} month(s)
                                 </option>
                             </select>
                             <InputError :message="form.errors.subscription_plan_id" class="mt-2" />
                         </div>
 
                         <!-- Plan Preview -->
-                        <div v-if="selectedPlan" class="bg-slate-700 rounded-xl p-4">
+                        <div v-if="selectedPlan" class="p-4 bg-slate-700 rounded-xl">
                             <h4 class="font-medium text-white">Selected Plan: {{ selectedPlan.name }}</h4>
-                            <p class="text-sm text-slate-400 mt-1">{{ selectedPlan.description }}</p>
-                            <div class="mt-3 flex justify-between text-sm">
+                            <p class="mt-1 text-sm text-slate-400">{{ selectedPlan.description }}</p>
+                            <div class="flex justify-between mt-3 text-sm">
                                 <span class="text-slate-300">Price:</span>
-                                <span class="font-medium text-white">${{ selectedPlan.price }}</span>
+                                <span class="font-medium text-white">{{ selectedPlan.price }} IQD</span>
                             </div>
                             <div class="flex justify-between text-sm">
                                 <span class="text-slate-300">Duration:</span>
@@ -95,7 +95,7 @@ const submit = () => {
                                 <span class="text-sm text-slate-300">Features:</span>
                                 <ul class="mt-1 text-sm text-slate-400">
                                     <li v-for="(feature, idx) in selectedPlan.features" :key="idx" class="flex items-center">
-                                        <span class="text-green-400 mr-1">✓</span> {{ feature }}
+                                        <span class="mr-1 text-green-400">✓</span> {{ feature }}
                                     </li>
                                 </ul>
                             </div>
@@ -104,19 +104,19 @@ const submit = () => {
                         <div class="grid grid-cols-2 gap-6">
                             <div>
                                 <InputLabel for="start_date" value="Start Date" />
-                                <TextInput id="start_date" v-model="form.start_date" type="date" class="mt-1 block w-full" required />
+                                <TextInput id="start_date" v-model="form.start_date" type="date" class="block w-full mt-1" required />
                                 <InputError :message="form.errors.start_date" class="mt-2" />
                             </div>
 
                             <div>
                                 <InputLabel value="End Date (Auto-calculated)" />
-                                <TextInput :value="calculatedEndDate" type="date" class="mt-1 block w-full bg-slate-600 text-slate-300" disabled />
+                                <TextInput :value="calculatedEndDate" type="date" class="block w-full mt-1 bg-slate-600 text-slate-300" disabled />
                             </div>
                         </div>
 
                         <div>
                             <InputLabel for="status" value="Status" />
-                            <select id="status" v-model="form.status" class="mt-1 block w-full rounded-xl bg-slate-700 border-slate-600 text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="status" v-model="form.status" class="block w-full mt-1 text-white shadow-sm rounded-xl bg-slate-700 border-slate-600 focus:border-indigo-500 focus:ring-indigo-500">
                                 <option value="active">Active</option>
                                 <option value="pending">Pending</option>
                             </select>

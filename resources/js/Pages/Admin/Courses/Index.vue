@@ -48,41 +48,41 @@ const difficultyColors = {
 
     <AuthenticatedLayout>
         <template #header>
-            <div class="flex justify-between items-center">
-                <h2 class="font-semibold text-xl text-white leading-tight">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-semibold leading-tight text-white">
                     Courses Management
                 </h2>
-                <Link :href="route('courses.create')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium">
+                <Link :href="route('courses.create')" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">
                     Add New Course
                 </Link>
             </div>
         </template>
 
         <div class="py-12">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-slate-800 overflow-hidden shadow-sm rounded-2xl border border-slate-700">
+            <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
+                <div class="overflow-hidden border shadow-sm bg-slate-800 rounded-2xl border-slate-700">
                     <!-- Filters -->
                     <div class="p-6 border-b border-slate-700">
-                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
                             <input
                                 v-model="search"
                                 type="text"
                                 placeholder="Search courses..."
-                                class="rounded-xl bg-slate-700 border-slate-600 text-white placeholder-slate-400 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="text-white shadow-sm rounded-xl bg-slate-700 border-slate-600 placeholder-slate-400 focus:border-indigo-500 focus:ring-indigo-500"
                             />
-                            <select v-model="trainerId" class="rounded-xl bg-slate-700 border-slate-600 text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select v-model="trainerId" class="text-white shadow-sm rounded-xl bg-slate-700 border-slate-600 focus:border-indigo-500 focus:ring-indigo-500">
                                 <option value="">All Trainers</option>
                                 <option v-for="trainer in trainers" :key="trainer.id" :value="trainer.id">
                                     {{ trainer.name }}
                                 </option>
                             </select>
-                            <select v-model="difficulty" class="rounded-xl bg-slate-700 border-slate-600 text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select v-model="difficulty" class="text-white shadow-sm rounded-xl bg-slate-700 border-slate-600 focus:border-indigo-500 focus:ring-indigo-500">
                                 <option value="">All Levels</option>
                                 <option value="beginner">Beginner</option>
                                 <option value="intermediate">Intermediate</option>
                                 <option value="advanced">Advanced</option>
                             </select>
-                            <select v-model="status" class="rounded-xl bg-slate-700 border-slate-600 text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select v-model="status" class="text-white shadow-sm rounded-xl bg-slate-700 border-slate-600 focus:border-indigo-500 focus:ring-indigo-500">
                                 <option value="">All Status</option>
                                 <option value="active">Active</option>
                                 <option value="inactive">Inactive</option>
@@ -92,20 +92,20 @@ const difficultyColors = {
 
                     <!-- Grid -->
                     <div class="p-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            <div v-for="course in courses.data" :key="course.id" class="bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
-                                <div class="h-40 bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
-                                    <img v-if="course.image" :src="`/storage/${course.image}`" class="h-full w-full object-cover" />
+                        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                            <div v-for="course in courses.data" :key="course.id" class="overflow-hidden transition-shadow border bg-slate-800 border-slate-700 rounded-2xl hover:shadow-lg">
+                                <div class="flex items-center justify-center h-40 bg-gradient-to-r from-indigo-500 to-purple-600">
+                                    <img v-if="course.image" :src="`/storage/${course.image}`" class="object-cover w-full h-full" />
                                     <span v-else class="text-4xl">🏋️</span>
                                 </div>
                                 <div class="p-4">
-                                    <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-start justify-between mb-2">
                                         <h3 class="text-lg font-semibold text-white">{{ course.name }}</h3>
-                                        <span :class="difficultyColors[course.difficulty_level]" class="px-2 py-1 rounded-full text-xs capitalize">
+                                        <span :class="difficultyColors[course.difficulty_level]" class="px-2 py-1 text-xs capitalize rounded-full">
                                             {{ course.difficulty_level }}
                                         </span>
                                     </div>
-                                    <p class="text-sm text-slate-400 mb-2">by {{ course.trainer?.name || 'Unknown' }}</p>
+                                    <p class="mb-2 text-sm text-slate-400">by {{ course.trainer?.name || 'Unknown' }}</p>
 
                                     <div class="space-y-1 text-sm">
                                         <div class="flex justify-between">
@@ -114,25 +114,25 @@ const difficultyColors = {
                                         </div>
                                         <div class="flex justify-between" v-if="course.price_per_session">
                                             <span class="text-slate-400">Price/Session</span>
-                                            <span class="text-white">${{ course.price_per_session }}</span>
+                                            <span class="text-white">{{ course.price_per_session }} IQD</span>
                                         </div>
                                     </div>
 
-                                    <div class="mt-4 flex items-center justify-between">
+                                    <div class="flex items-center justify-between mt-4">
                                         <span :class="course.is_active ? 'text-green-400' : 'text-red-400'" class="text-sm">
                                             {{ course.is_active ? '● Active' : '● Inactive' }}
                                         </span>
                                         <div class="flex space-x-2">
-                                            <Link :href="route('courses.show', course.id)" class="text-slate-400 hover:text-white text-sm">View</Link>
-                                            <Link :href="route('courses.edit', course.id)" class="text-indigo-400 hover:text-indigo-300 text-sm">Edit</Link>
-                                            <button @click="deleteCourse(course)" class="text-red-400 hover:text-red-300 text-sm">Delete</button>
+                                            <Link :href="route('courses.show', course.id)" class="text-sm text-slate-400 hover:text-white">View</Link>
+                                            <Link :href="route('courses.edit', course.id)" class="text-sm text-indigo-400 hover:text-indigo-300">Edit</Link>
+                                            <button @click="deleteCourse(course)" class="text-sm text-red-400 hover:text-red-300">Delete</button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div v-if="!courses.data?.length" class="text-center py-12 text-slate-400">
+                        <div v-if="!courses.data?.length" class="py-12 text-center text-slate-400">
                             No courses found
                         </div>
                     </div>
@@ -146,7 +146,7 @@ const difficultyColors = {
                                     :href="link.url"
                                     v-html="link.label"
                                     :class="{ 'bg-indigo-600 text-white': link.active, 'bg-slate-700 text-slate-300': !link.active }"
-                                    class="px-3 py-1 border border-slate-600 rounded-xl text-sm"
+                                    class="px-3 py-1 text-sm border border-slate-600 rounded-xl"
                                 />
                             </template>
                         </div>

@@ -134,7 +134,7 @@
                             {{ ucfirst($course->difficulty_level) }}
                         </span>
                     </div>
-                    <span class="text-2xl font-bold text-indigo-600">${{ number_format($course->price, 0) }}</span>
+                    <span class="text-2xl font-bold text-indigo-600">{{ number_format($course->price, 0) }} IQD</span>
                 </div>
 
                 @if($course->description)

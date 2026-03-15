@@ -105,7 +105,7 @@ const difficultyColors = {
                                 {{ course.max_members - (course.current_members || 0) }} spots left
                             </div>
                             <div v-if="course.price_per_session" class="text-lg font-semibold text-white">
-                                ${{ course.price_per_session }}/session
+                                {{ course.price_per_session }} IQD/session
                             </div>
                             <div v-else class="text-lg font-semibold text-green-400">
                                 Free

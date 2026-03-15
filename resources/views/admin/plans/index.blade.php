@@ -38,7 +38,7 @@
                 </div>
 
                 <div class="mb-6">
-                    <span class="text-4xl font-bold text-indigo-600">${{ number_format($plan->price, 0) }}</span>
+                    <span class="text-4xl font-bold text-indigo-600">{{ number_format($plan->price, 0) }} IQD</span>
                     <span class="text-gray-500 dark:text-gray-400">/{{ $plan->duration_days >= 30 ? 'month' : 'period' }}</span>
                 </div>
 

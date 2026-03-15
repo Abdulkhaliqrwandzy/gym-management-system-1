@@ -64,7 +64,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-500 font-medium">{{ __('messages.monthly_revenue') }}</p>
-                    <p class="text-3xl font-bold text-gray-800 mt-1">${{ number_format($stats['monthlyRevenue'] ?? 0, 2) }}</p>
+                    <p class="text-3xl font-bold text-gray-800 mt-1">{{ number_format($stats['monthlyRevenue'] ?? 0, 2) }} IQD</p>
                     <p class="text-sm text-green-500 mt-2"><i class="fas fa-arrow-up mr-1"></i>This month</p>
                 </div>
                 <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center">

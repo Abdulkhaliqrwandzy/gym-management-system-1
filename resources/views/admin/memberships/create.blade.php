@@ -38,7 +38,7 @@
                     <option value="">Select a plan...</option>
                     @foreach($plans as $plan)
                     <option value="{{ $plan->id }}" {{ old('subscription_plan_id') == $plan->id ? 'selected' : '' }}>
-                        {{ $plan->name }} - ${{ number_format($plan->price, 2) }} ({{ $plan->duration_days }} days)
+                        {{ $plan->name }} - {{ number_format($plan->price, 2) }} IQD ({{ $plan->duration_days }} days)
                     </option>
                     @endforeach
                 </select>

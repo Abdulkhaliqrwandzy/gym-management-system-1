@@ -33,7 +33,7 @@
             <!-- Amount -->
             <div class="text-center py-6 border-b border-gray-100 dark:border-gray-700">
                 <p class="text-gray-500 dark:text-gray-400">Amount</p>
-                <p class="text-5xl font-bold text-gray-900 dark:text-gray-100">${{ number_format($payment->amount, 2) }}</p>
+                <p class="text-5xl font-bold text-gray-900 dark:text-gray-100">{{ number_format($payment->amount, 2) }} IQD</p>
             </div>
 
             <!-- Details -->

@@ -44,6 +44,16 @@
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
+
+                <div>
+                    <label for="price" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Price</label>
+                    <input type="number" name="price" id="price" value="{{ old('price') }}" min="0" step="0.01" required
+                        placeholder="e.g., 50.00"
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 @error('price') border-red-500 @enderror">
+                    @error('price')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
 
             <div>

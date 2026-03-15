@@ -37,8 +37,8 @@ class CourseController extends Controller
             ->when($request->status !== null, function ($q) use ($request) {
                 $q->where('is_active', $request->status === 'active');
             });
-          // 
-        $courses = $query->latest()->paginate(15)->withQueryString();
+          //
+        $courses = $query->latest()->paginate(15)->appends($request->query());
 
         return Inertia::render('Admin/Courses/Index', [
             'courses' => $courses,
@@ -157,7 +157,7 @@ class CourseController extends Controller
                 $q->where('difficulty_level', $difficulty);
             })
             ->paginate(12)
-            ->withQueryString();
+            ->appends($request->query());
 
         return Inertia::render('Courses/Browse', [
             'courses' => $courses,

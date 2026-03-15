@@ -53,7 +53,7 @@ const updateStatus = (newStatus) => {
                         </div>
                         <div class="p-6">
                             <div class="text-center mb-6">
-                                <div class="text-4xl font-bold text-white">${{ payment.amount }}</div>
+                                <div class="text-4xl font-bold text-white">{{ payment.amount }} IQD</div>
                                 <div class="text-slate-400 capitalize">{{ payment.payment_method?.replace('_', ' ') }}</div>
                             </div>
                             <div class="space-y-3">

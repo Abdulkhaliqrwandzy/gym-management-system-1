@@ -62,7 +62,7 @@ const submit = () => {
 
                         <div class="grid grid-cols-2 gap-6">
                             <div>
-                                <InputLabel for="price" value="Price ($)" />
+                                <InputLabel for="price" value="Price (IQD)" />
                                 <TextInput id="price" v-model="form.price" type="number" min="0" step="0.01" class="mt-1 block w-full" required />
                                 <InputError :message="form.errors.price" class="mt-2" />
                             </div>

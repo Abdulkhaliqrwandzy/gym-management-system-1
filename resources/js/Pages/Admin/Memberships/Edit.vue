@@ -60,7 +60,7 @@ const submit = () => {
                             <select id="subscription_plan_id" v-model="form.subscription_plan_id" class="mt-1 block w-full rounded-xl bg-slate-700 border-slate-600 text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
                                 <option value="">Select Plan</option>
                                 <option v-for="plan in plans" :key="plan.id" :value="plan.id">
-                                    {{ plan.name }} - ${{ plan.price }}/{{ plan.duration_months }} month(s)
+                                    {{ plan.name }} - {{ plan.price }} IQD/{{ plan.duration_months }} month(s)
                                 </option>
                             </select>
                             <InputError :message="form.errors.subscription_plan_id" class="mt-2" />

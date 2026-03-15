@@ -102,7 +102,7 @@
                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-900/40">
                         <td class="px-6 py-4">
                             <p class="font-medium text-gray-900 dark:text-gray-100">{{ $membership->subscriptionPlan->name ?? __('messages.na') }}</p>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">${{ number_format($membership->subscriptionPlan->price ?? 0, 2) }}</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ number_format($membership->subscriptionPlan->price ?? 0, 2) }} IQD</p>
                         </td>
                         <td class="px-6 py-4 text-gray-600 dark:text-gray-300">
                             {{ $membership->start_date?->format('M d, Y') }} - {{ $membership->end_date?->format('M d, Y') }}

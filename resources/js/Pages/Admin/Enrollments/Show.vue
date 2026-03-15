@@ -120,7 +120,7 @@ const statusColors = {
                                 </div>
                                 <div>
                                     <span class="text-slate-400 text-sm">Price/Session</span>
-                                    <div class="text-white">${{ enrollment.course?.price_per_session || 'Free' }}</div>
+                                    <div class="text-white">{{ enrollment.course?.price_per_session || 'Free' }} IQD</div>
                                 </div>
                                 <div>
                                     <span class="text-slate-400 text-sm">Current Members</span>

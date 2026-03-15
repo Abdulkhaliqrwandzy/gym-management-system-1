@@ -75,7 +75,7 @@
                             @endif
                         </td>
                         <td class="px-4 py-4 text-right font-semibold text-gray-900 dark:text-gray-100">
-                            ${{ number_format((float) ($payment?->amount ?? $membership->total_price ?? 0), 2) }}
+                            {{ number_format((float) ($payment?->amount ?? $membership->total_price ?? 0), 2) }} IQD
                         </td>
                     </tr>
                 </tbody>
@@ -86,15 +86,15 @@
             <div class="w-full sm:w-80 space-y-2">
                 <div class="flex justify-between text-sm">
                     <span class="text-gray-600 dark:text-gray-300">{{ __('messages.invoice.subtotal') }}</span>
-                    <span class="text-gray-900 dark:text-gray-100 font-medium">${{ number_format((float) ($payment?->amount ?? $membership->total_price ?? 0), 2) }}</span>
+                    <span class="text-gray-900 dark:text-gray-100 font-medium">{{ number_format((float) ($payment?->amount ?? $membership->total_price ?? 0), 2) }} IQD</span>
                 </div>
                 <div class="flex justify-between text-sm">
                     <span class="text-gray-600 dark:text-gray-300">{{ __('messages.invoice.discount') }}</span>
-                    <span class="text-gray-900 dark:text-gray-100 font-medium">$0.00</span>
+                    <span class="text-gray-900 dark:text-gray-100 font-medium">0.00 IQD</span>
                 </div>
                 <div class="flex justify-between border-t border-gray-100 dark:border-gray-700 pt-2">
                     <span class="text-gray-900 dark:text-gray-100 font-semibold">{{ __('messages.invoice.total') }}</span>
-                    <span class="text-gray-900 dark:text-gray-100 font-semibold">${{ number_format((float) ($payment?->amount ?? $membership->total_price ?? 0), 2) }}</span>
+                    <span class="text-gray-900 dark:text-gray-100 font-semibold">{{ number_format((float) ($payment?->amount ?? $membership->total_price ?? 0), 2) }} IQD</span>
                 </div>
             </div>
         </div>

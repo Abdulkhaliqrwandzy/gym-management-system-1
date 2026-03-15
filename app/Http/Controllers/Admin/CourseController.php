@@ -57,6 +57,7 @@ class CourseController extends Controller
             'weight' => 'required|numeric|min:0|max:999999.99',
             'phone_number' => 'required|string|max:32',
             'description' => 'required|string',
+            'price' => 'nullable|numeric|min:0',
         ]);
 
         Course::create([
@@ -66,7 +67,7 @@ class CourseController extends Controller
             'phone_number' => $validated['phone_number'],
             'trainer_id' => $fallbackTrainer->id,
             'max_members' => 20,
-            'price_per_session' => null,
+            'price_per_session' => $validated['price'] ?? 0,
             'difficulty_level' => 'beginner',
             'is_active' => true,
         ]);
@@ -87,6 +88,7 @@ class CourseController extends Controller
             'weight' => 'required|numeric|min:0|max:999999.99',
             'phone_number' => 'required|string|max:32',
             'description' => 'required|string',
+            'price' => 'nullable|numeric|min:0',
             'is_active' => 'boolean',
         ]);
 
@@ -95,6 +97,7 @@ class CourseController extends Controller
             'description' => $validated['description'],
             'weight' => $validated['weight'],
             'phone_number' => $validated['phone_number'],
+            'price_per_session' => $validated['price'] ?? 0,
             'is_active' => $request->has('is_active'),
         ]);
 

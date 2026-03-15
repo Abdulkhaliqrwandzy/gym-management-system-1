@@ -80,7 +80,7 @@
                     <option value="">None (Pending - not paid)</option>
                     @foreach($plans as $plan)
                         <option value="{{ $plan->id }}" {{ (string)old('subscription_plan_id') === (string)$plan->id ? 'selected' : '' }}>
-                            {{ $plan->name }} ({{ $plan->duration_months }} months) - ${{ number_format($plan->final_price, 2) }}
+                            {{ $plan->name }} ({{ $plan->duration_months }} months) - {{ number_format($plan->final_price, 2) }} IQD
                         </option>
                     @endforeach
                 </select>

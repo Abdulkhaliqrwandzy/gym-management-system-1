@@ -51,7 +51,7 @@ const props = defineProps({
                         <p class="text-slate-400 mt-2">{{ plan.description }}</p>
 
                         <div class="mt-6">
-                            <span class="text-4xl font-bold text-white">${{ plan.price }}</span>
+                            <span class="text-4xl font-bold text-white">{{ plan.price }} IQD</span>
                             <span class="text-slate-400">/{{ plan.duration_months }} month{{ plan.duration_months > 1 ? 's' : '' }}</span>
                         </div>
 

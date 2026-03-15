@@ -115,7 +115,7 @@ const statusColors = {
                         <span :class="statusColors[membership.status]" class="px-3 py-1 rounded-full text-xs capitalize font-medium">
                             {{ membership.status }}
                         </span>
-                        <div class="text-sm text-emerald-400 mt-1 font-medium">${{ membership.subscription_plan?.price }}</div>
+                        <div class="text-sm text-emerald-400 mt-1 font-medium">{{ membership.subscription_plan?.price }} IQD</div>
                     </div>
                 </div>
                 <div v-if="!memberships?.length" class="p-8 text-center text-slate-500">

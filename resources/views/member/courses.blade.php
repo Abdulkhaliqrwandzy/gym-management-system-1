@@ -58,7 +58,7 @@
                         </span>
                     </div>
                     @if($course->price > 0)
-                    <span class="text-2xl font-bold text-indigo-600">${{ number_format($course->price, 0) }}</span>
+                    <span class="text-2xl font-bold text-indigo-600">{{ number_format($course->price, 0) }} IQD</span>
                     @else
                     <span class="px-3 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-200 rounded-full text-sm font-semibold">Free</span>
                     @endif

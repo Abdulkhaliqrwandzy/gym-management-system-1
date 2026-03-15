@@ -117,7 +117,7 @@ const statusColors = {
                                     <p class="text-slate-400 mt-1">{{ membership.subscription_plan?.description }}</p>
                                 </div>
                                 <div class="text-right">
-                                    <div class="text-2xl font-bold text-white">${{ membership.subscription_plan?.price }}</div>
+                                    <div class="text-2xl font-bold text-white">{{ membership.subscription_plan?.price }} IQD</div>
                                     <div class="text-slate-400">per {{ membership.subscription_plan?.duration_months }} month(s)</div>
                                 </div>
                             </div>
@@ -143,7 +143,7 @@ const statusColors = {
                         <div class="divide-y divide-slate-700">
                             <div v-for="payment in membership.payments" :key="payment.id" class="p-4 flex justify-between items-center hover:bg-slate-700/50">
                                 <div>
-                                    <div class="font-medium text-white">${{ payment.amount }}</div>
+                                    <div class="font-medium text-white">{{ payment.amount }} IQD</div>
                                     <div class="text-sm text-slate-400">{{ formatDate(payment.created_at) }}</div>
                                 </div>
                                 <div class="text-right">

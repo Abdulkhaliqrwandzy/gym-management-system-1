@@ -142,7 +142,7 @@ const statusColors = {
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="text-sm font-medium text-white">{{ membership.subscription_plan?.name }}</div>
-                                    <div class="text-sm text-slate-400">${{ membership.subscription_plan?.price }}</div>
+                                    <div class="text-sm text-slate-400">{{ membership.subscription_plan?.price }} IQD</div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">
                                     <div>{{ formatDate(membership.start_date) }}</div>

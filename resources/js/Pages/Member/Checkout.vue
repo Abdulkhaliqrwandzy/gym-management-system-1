@@ -61,15 +61,15 @@ const submit = () => {
                             <div class="border-t border-slate-700 pt-4">
                                 <div class="flex justify-between text-sm mb-2">
                                     <span class="text-slate-400">Subtotal</span>
-                                    <span class="text-white">${{ plan.price }}</span>
+                                    <span class="text-white">{{ plan.price }} IQD</span>
                                 </div>
                                 <div class="flex justify-between text-sm mb-2">
                                     <span class="text-slate-400">Tax</span>
-                                    <span class="text-white">$0.00</span>
+                                    <span class="text-white">0.00 IQD</span>
                                 </div>
                                 <div class="flex justify-between text-lg font-semibold mt-4 pt-4 border-t border-slate-700">
                                     <span class="text-white">Total</span>
-                                    <span class="text-white">${{ plan.price }}</span>
+                                    <span class="text-white">{{ plan.price }} IQD</span>
                                 </div>
                             </div>
                         </div>
@@ -124,7 +124,7 @@ const submit = () => {
                                 :disabled="form.processing"
                                 class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-medium disabled:opacity-50"
                             >
-                                {{ form.processing ? 'Processing...' : `Pay $${plan.price}` }}
+                                {{ form.processing ? 'Processing...' : `Pay ${plan.price} IQD` }}
                             </button>
                         </form>
                     </div>
